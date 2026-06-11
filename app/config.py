@@ -1,0 +1,13 @@
+MODEL_PATH = "app/models/yolov8m.pt"
+
+# CAMERA_SOURCE = 0
+
+CONFIDENCE = 0.5
+
+LINE_Y = 250
+
+MIN_AREA = 800
+
+VIDEO_PATH = r"app/example/3.mp4"
+
+CAMERA_SOURCE = VIDEO_PATH
