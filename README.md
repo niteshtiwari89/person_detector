@@ -1,82 +1,216 @@
-# Real-Time People Counter
+# Real-Time People & Crowd Counting System
 
-This project detects, tracks, and counts people crossing a virtual line using YOLOv8 and ByteTrack.
+This project provides two counting approaches:
+
+1. **People Counting** using YOLOv8 + ByteTrack
+2. **Crowd Counting** using CSRNet
+
+---
+
+## Features
+
+### People Counting
+
+* Person Detection using YOLOv8
+* Person Tracking using ByteTrack
+* Unique Person ID Tracking
+* Virtual Line Crossing Detection
+* IN Count Tracking
+* Video File and Camera Support
+
+### Crowd Counting
+
+* CSRNet-based Crowd Estimation
+* Crowd Count from Images
+* Crowd Count from CCTV/Video Streams
+* Dense Crowd Handling (Festivals, Rallies, Processions, Religious Gatherings)
+
+---
 
 ## Project Structure
 
 ```text
 python/
-├── app/
-│   ├── counting/
-│   ├── detection/
-│   ├── example/
-│   │   └── 3.mp4
-│   ├── models/
+├── app
+│   ├── counting
+│   │   └── counter.py
+│   │
+│   ├── crowd
+│   │   ├── weights
+│   │   │   └── csrnet.pth
+│   │   ├── csrnet.py
+│   │   ├── predictor.py
+│   │   ├── image_count.py
+│   │   └── cctv_count.py
+│   │
+│   ├── detection
+│   │   └── detector.py
+│   │
+│   ├── tracking
+│   │   └── tracker.py
+│   │
+│   ├── utils
+│   │   └── draw.py
+│   │
+│   ├── example
+│   │   ├── 3.mp4
+│   │   └── crowd.jpg
+│   │
+│   ├── models
 │   │   └── yolov8m.pt
-│   ├── tracking/
-│   ├── utils/
+│   │
 │   ├── config.py
 │   └── main.py
-├── output/
+│
+├── output
+│   └── logs
+│
 ├── requirements.txt
 └── README.md
 ```
 
+---
+
 ## Installation
 
-Install all required packages:
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Or manually:
+---
 
-```bash
-pip install ultralytics supervision opencv-python numpy
-```
+## Run People Counting
 
-## Configuration
-
-Open `app/config.py` and configure:
-
-```python
-MODEL_PATH = "app/models/yolov8m.pt"
-
-CAMERA_SOURCE = "app/example/3.mp4"   # Video file
-# CAMERA_SOURCE = 0                   # Webcam
-
-CONFIDENCE = 0.4
-LINE_Y = 220
-MIN_AREA = 1000
-```
-
-## Run Application
-
-From the project root directory:
+Uses YOLOv8 + ByteTrack to count unique people crossing a predefined line.
 
 ```bash
 python -m app.main
 ```
 
-## Features
+Output:
 
-* Person Detection using YOLOv8
-* Person Tracking using ByteTrack
-* Unique Tracking IDs
-* Centroid Visualization
-* Virtual Line Crossing Detection
-* IN Person Counting
-* Video File and Webcam Support
+* Bounding Boxes
+* Tracking IDs
+* Centroid Points
+* IN Count
 
-## Output
+---
 
-The application displays:
+## Run Crowd Counting on Image
 
-* Green Bounding Boxes
-* Person IDs
-* Red Centroid Dots
-* Counting Line
-* Total IN Count
+Place image inside:
 
-Press **ESC** to close the application.
+```text
+app/example/
+```
+
+Run:
+
+```bash
+python -m app.crowd.image_count
+```
+
+Output:
+
+```text
+Estimated Crowd Count: XXXX
+```
+
+---
+
+## Run Crowd Counting on CCTV / Video
+
+Update video source inside:
+
+```text
+app/crowd/cctv_count.py
+```
+
+Run:
+
+```bash
+python -m app.crowd.cctv_count
+```
+
+Output:
+
+```text
+Current Crowd: XXXX
+```
+
+---
+
+## Important Note
+
+### People Counting
+
+Provides:
+
+```text
+Unique Person Count
+```
+
+using:
+
+```text
+YOLOv8 + ByteTrack
+```
+
+Suitable for:
+
+* Entrances
+* Offices
+* Shops
+* Walkways
+* Gates
+
+---
+
+### Crowd Counting
+
+Provides:
+
+```text
+Current Crowd Size
+```
+
+using:
+
+```text
+CSRNet
+```
+
+Suitable for:
+
+* Festivals
+* Political Rallies
+* Religious Gatherings
+* Public Events
+* Processions
+* Dense Crowds
+
+---
+
+## Hardware Used
+
+Tested on:
+
+```text
+RAM      : 8 GB
+GPU      : NVIDIA GTX 1650
+Python   : 3.10
+```
+
+---
+
+## Future Improvements
+
+* Multi-Camera Support
+* Crowd Density Heatmaps
+* Alert System
+* Dashboard Integration
+* Entry/Exit Analytics
+* Real-Time CCTV Monitoring
+* Database Logging
